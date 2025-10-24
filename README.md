@@ -1,95 +1,71 @@
-<div align="center">
-  <p>
-      <img align="center" src="img/logo.png", width=700></a>
-  </p>
+## Baidu Map MCP Server (Python)
+### 搭建Python虚拟环境
+我们推荐通过`uv`构建虚拟环境来运行MCP server，关于`uv你可以在[这里](https://docs.astral.sh/uv/getting-started/features/)找到一些说明。
 
-<!-- language -->
-[中文](./README_zh.md)| English 
+按照[官方流程](https://modelcontextprotocol.io/quickstart/server)，你会安装`Python`包管理工具`uv`。除此之外，你也可以尝试其他方法（如`Anaconda`）来创建你的`Python`虚拟环境。
 
-<!-- icon -->
-<br>
+通过`uv`添加`mcp`依赖
 
-[![stars](https://img.shields.io/github/stars/baidu-maps/mcp?color=ccf)](https://github.com/baidu-maps/mcp)
-![python](https://img.shields.io/badge/python-3.10～3.12-aff.svg)
-[![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![pypi](https://img.shields.io/pypi/v/mcp-server-baidu-maps)](https://pypi.org/project/mcp-server-baidu-maps/)
-[![npm](https://img.shields.io/npm/v/@baidumap/mcp-server-baidu-map)](https://www.npmjs.com/package/@baidumap/mcp-server-baidu-map)
-
-</div>
-<br>
-
-## 🚀 Introduction
-
-**Baidu Map MCP Server** is a fully MCP-compliant, open-source Location-Based Service (LBS) solution, providing a comprehensive suite of geospatial APIs and tools for developers and AI agents. As the first map service provider in China to support the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction), Baidu Map MCP Server bridges the gap between large language models (LLMs), AI agents, and real-world location data and services.
-
-With Baidu Map MCP Server, you can easily empower your applications, LLMs, and agents with advanced mapping, geocoding, POI search, route planning, weather, traffic, and more — all via standardized, developer-friendly MCP interfaces.
-
-**Key Features:**
-- **Full MCP Protocol Support:** Seamless integration with any MCP-compliant agent, LLM, or platform.
-- **Rich LBS Capabilities:** Geocoding, reverse geocoding, POI search, route planning (driving, walking, cycling, transit), weather, IP location, real-time traffic, and more.
-- **Cross-Platform SDKs:** Official Python and TypeScript SDKs, easy CLI and cloud deployment.
-- **Enterprise-Grade Data:** Powered by Baidu Maps' authoritative, up-to-date geospatial data.
-- **High Performance & Stability:** Recommended SSE (Server-Sent Events) access for low latency and high reliability.
-- **Open Source & Extensible:** MIT licensed, easy to customize and extend.
-
-Whether you are building a travel assistant, logistics platform, smart city solution, or an LLM-powered agent, Baidu Map MCP Server provides the essential geospatial intelligence and tools you need.
-
-The MCP Server architecture enables:
-- **Seamless AI Integration**: Allows LLMs and agents to understand and process location data naturally
-- **Contextual Understanding**: Provides rich geospatial context for more intelligent decision-making
-- **Standardized Interfaces**: Consistent API design following MCP principles for easy integration
-- **Scalable Implementation**: Suitable for projects of any size, from small applications to enterprise solutions
-
-Whether you're building a navigation app, delivery service, smart city solution, or enhancing an AI agent with location awareness, Baidu Map MCP Server provides the tools and infrastructure you need to succeed.
-
-
-## 🛠️ Supported Tools & APIs
-
-Baidu Map MCP Server provides the following MCP-compliant APIs (tools):
-
-| Tool Name                | Description                                                                                  |
-|--------------------------|----------------------------------------------------------------------------------------------|
-| `map_geocode`            | Convert address to geographic coordinates.                                                   |
-| `map_reverse_geocode`    | Get address, region, and POI info from coordinates.                                         |
-| `map_search_places`      | Search for global POIs by keyword, type, region, or within a radius.                               |
-| `map_place_details`      | Get detailed info for a POI by its unique ID.                                               |
-| `map_directions_matrix`  | Batch route planning for multiple origins/destinations (driving, walking, cycling).         |
-| `map_directions`         | Plan routes between two points (driving, walking, cycling, transit).                        |
-| `map_weather`            | Query real-time and forecast weather by region or coordinates.                              |
-| `map_ip_location`        | Locate city and coordinates by IP address.                                                  |
-| `map_road_traffic`       | Query real-time traffic conditions for roads or regions.                                    |
-| `map_poi_extract`*       | Extract POI info from free text (requires advanced permission).                             |
-
-> *Some advanced features require additional permissions. See [Authorization](#authorization) for details.
-
-All APIs follow the MCP protocol and can be called from any MCP-compliant client, LLM, or agent platform.
-
-## ⚡ Quick Start
-
-### 1. Get Your API Key
-
-Register and create a server-side API Key (AK) at [Baidu Maps Open Platform](https://lbsyun.baidu.com/apiconsole/key).
-**Be sure to enable “MCP (SSE)” service for best performance.**
-
-### 2. Python Integration
-
-Install the SDK:
 ```bash
-pip install mcp-server-baidu-maps
+uv add "mcp[cli]"
 ```
 
-**Run as a script:**
+验证mcp依赖是否安装成功，执行如下命令
 ```bash
-python -m mcp_server_baidu_maps
+uv run mcp
 ```
 
-**Configure in your MCP client (e.g., Claude, Cursor):**
+当出现下图时代表安装成功
+
+![](../../../img/uv_install_success.png)
+
+通过`uv`安装`python`，最低版本要求为3.11
+
+```bash
+uv python install 3.11
+```
+
+### 获取 MCP Server
+前往百度地图 Mcp Server 官方[开源仓库](https://github.com/baidu-maps/mcp/tree/main/src/baidu-map/python)下载
+
+### 配置本地项目
+通过`uv`创建一个项目
+
+```bash
+uv init mcp_server_baidu_maps
+```
+
+将`map.py`拷贝到该目录下，通过如下命令测试mcp server是否正常运行
+
+```bash
+uv run --with mcp[cli] mcp run {YOUR_PATH}/mcp_server_baidu_maps/map.py
+# 如果是mac，需要加转义符
+uv run --with mcp\[cli\] mcp run {YOUR_PATH}/mcp_server_baidu_maps/map.py
+```
+
+如果没有报错则MCP Server启动成功
+
+### 在Cursor中使用
+
+打开`Cursor`配置，在MCP中添加MCP Server
+
+![](../../../img/cursor_setting.png)
+
+在文件中添加如下内容后保存
+
 ```json
 {
   "mcpServers": {
-    "baidu-maps": {
-      "command": "python",
-      "args": ["-m", "mcp_server_baidu_maps"],
+    "baidu-map": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--with",
+        "mcp[cli]",
+        "mcp",
+        "run",
+        "{YOUR_PATH}/mcp_server_baidu_maps/map.py"
+      ],
       "env": {
         "BAIDU_MAPS_API_KEY": "<YOUR_API_KEY>"
       }
@@ -98,80 +74,14 @@ python -m mcp_server_baidu_maps
 }
 ```
 
-### 3. Node.js/TypeScript Integration
+回到配置，此时百度MCP Server已经启用
 
-Install:
-```bash
-npm install @baidumap/mcp-server-baidu-map
-```
+![](../../../img/cursor_run_mcp_success.png)
 
-**Configure in your MCP client:**
-```json
-{
-  "mcpServers": {
-    "baidu-map": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@baidumap/mcp-server-baidu-map"
-      ],
-      "env": {
-        "BAIDU_MAP_API_KEY": "<YOUR_API_KEY>"
-      }
-    }
-  }
-}
-```
+### 测试
 
-### 4. Recommended: Use SSE for low-latency, stable access
+行程规划：
 
-See [SSE Quickstart](https://lbsyun.baidu.com/faq/api?title=mcpserver/quickstart).
+![](../../../img/cursor_test_1.png)
 
-### 5. More Platforms
-
-- **Claude/Agent/千帆AppBuilder**: See [README_zh.md](./README_zh.md) for detailed integration guides and advanced configuration.
-
----
-
-## 🚀 Advanced Use Cases
-
-- **Travel Planning Assistant:**  
-  Use `map_search_places`, `map_directions`, and `map_weather` to build an agent that plans optimal sightseeing routes, checks weather, and recommends POIs.
-
-- **Batch Route Matrix:**  
-  Use `map_directions_matrix` to calculate multiple routes and durations for logistics or delivery optimization.
-
-- **Text-to-POI Extraction:**  
-  Use `map_poi_extract` to extract POIs from user input or travel notes (requires advanced permission).
-
-- **Real-time Traffic & Weather-aware Navigation:**  
-  Combine `map_road_traffic` and `map_weather` for dynamic, context-aware travel suggestions.
-
-- **Integration with Claude, Qianfan, AppBuilder:**  
-  Seamlessly connect Baidu Map MCP Server to LLMs and agent frameworks for natural language geospatial reasoning.
-
-**See [README_zh.md](./README_zh.md) for more detailed Chinese documentation, configuration, and examples.**
-
----
-
-## ⛰️ Advanced Tutorials
-- [Geocoding API Guide](https://lbsyun.baidu.com/index.php?title=webapi/guide/webservice-geocoding)
-- [POI Search API Guide](https://lbsyun.baidu.com/index.php?title=webapi/guide/webservice-placeapi)
-- [Route Planning API Guide](https://lbsyun.baidu.com/index.php?title=webapi/direction-api)
-- [MCP Integration Guide](https://lbsyun.baidu.com/index.php?title=mcp/guide)
-- [SDK Development Guide](https://lbsyun.baidu.com/index.php?title=mcp/sdk)
-
-## 👩‍👩‍👧‍👦 Contributors
-
-<a href="https://github.com/baidu-maps/mcp/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=baidu-maps/mcp&max=400&columns=20"  width="200"/>
-</a>
-
-
-## 🌟 Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=baidu-maps/mcp&type=Date)](https://star-history.com/#baidu-maps/mcp&Date)
-
-
-## 📄 License
-[MIT](./LICENSE) © baidu-maps
+![](../../../img/cursor_test_2.png)

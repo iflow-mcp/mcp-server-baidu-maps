@@ -1,0 +1,3 @@
+{
+    "serverConfig": "{\"mcpServers\":{\"playwright-mcp-server\":{\"command\":\"uvx\",\"args\":[\"--from\",\"iflow-mcp_mcp-server-baidu-maps\",\"mcp-server-baidu-maps\"],\"env\":{\"BAIDU_MAPS_API_KEY\":\"${BAIDU_MAPS_API_KEY}\"},\"values\":{\"BAIDU_MAPS_API_KEY\":{\"type\":\"string\",\"title\":\"百度地图API密钥\",\"description\":\"请在百度地图开放平台(https://lbsyun.baidu.com/apiconsole/key)注册并创建服务端API Key\",\"default\":\"\"}}}}}"
+}
